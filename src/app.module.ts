@@ -5,16 +5,21 @@ import { MyFeatureModule } from './my-feature/my-feature.module.js';
 import { SecondFeatureModule } from './second-feature/second-feature.module.js';
 import { UsersModule } from './users/users.module.js';
 import { MongooseModule } from '@nestjs/mongoose';
-import {ConfigModule,ConfigService} from "@nestjs/config";
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({
+      envFilePath: './config/config.env',
+      isGlobal: true,
+    }),
     MongooseModule.forRootAsync({
-        inject: [ConfigService],
-        useFactory: (configService: ConfigService) => ({
-            uri: configService.get('LOCAL_DATABASE_URI') || 'mongodb://localhost:27017/class-37a',
-        }),
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        uri:
+          configService.get('LOCAL_DATABASE_URI') ||
+          'mongodb://localhost:27017/class-37a',
+      }),
     }),
     MyFeatureModule,
     SecondFeatureModule,
