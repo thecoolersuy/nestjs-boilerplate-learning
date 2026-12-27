@@ -5,10 +5,17 @@ import { MyFeatureModule } from './my-feature/my-feature.module.js';
 import { SecondFeatureModule } from './second-feature/second-feature.module.js';
 import { UsersModule } from './users/users.module.js';
 import { MongooseModule } from '@nestjs/mongoose';
+import {ConfigModule,ConfigService} from "@nestjs/config";
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://127.0.0.1:27017/pocketpay'),
+    ConfigModule.forRoot({ isGlobal: true }),
+    MongooseModule.forRootAsync({
+        inject: [ConfigService],
+        useFactory: (configService: ConfigService) => ({
+            uri: configService.get('LOCAL_DATABASE_URI') || 'mongodb://localhost:27017/class-37a',
+        }),
+    }),
     MyFeatureModule,
     SecondFeatureModule,
     UsersModule,
