@@ -5,8 +5,11 @@ import { User, UserSchema } from './entities/user.entity.js';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  imports: [MongooseModule.forFeature([{ name: User.name, schema: UserSchema }])],
+  imports: [
+    MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
+  ],
   controllers: [UsersController],
   providers: [UsersService],
+  exports: [UsersService], // Export UsersService to make it available for other modules
 })
 export class UsersModule {}
