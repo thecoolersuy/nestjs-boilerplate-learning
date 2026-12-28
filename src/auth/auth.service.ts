@@ -6,7 +6,7 @@ import { RegisterDto } from './dto/register.dto.js';
 export class AuthService {
   constructor(private readonly usersService: UsersService) {}
 
-  async registerDto(registerDto: RegisterDto) {
+  async register(registerDto: RegisterDto) {
     const user = await this.usersService.create(registerDto);
     return { success: true, data: user };
   }

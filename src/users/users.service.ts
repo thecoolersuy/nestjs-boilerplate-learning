@@ -20,7 +20,7 @@ export class UsersService {
       email: createUserDto.email,
     });
     if (existingUser) {
-      throw new BadRequestException('User already exists');
+      throw new BadRequestException('Duplicate email');
     }
 
     const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
